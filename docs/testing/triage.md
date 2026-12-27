@@ -22,4 +22,4 @@ Total estimated hours across H-01 to H-15: **27.75h** | Fix window: **16.00h** |
 | 15 | H-02 | Typo `"Registar Office"` heading | `/login` | Trivial | P4 | 0.25 | 27.75h | Deferred | Deferred because it is a minor cosmetic typo with zero functional or security impact on the showcase. |
 
 ## Known Issues (for README.md in Lab 16)
-* `H-03`, `H-08`, `H-14`, `H-15`, and `H-02` are deferred past the 16-hour window and should be documented under **Known issues** in `README.md` with their deferral reasons[cite: 6, 7].
+`H-03`, `H-08`, `H-14`, `H-15`, and `H-02` are deferred past the 16-hour window and should be documented under **Known issues** in `README.md` with their deferral reasons[cite: 6, 7].

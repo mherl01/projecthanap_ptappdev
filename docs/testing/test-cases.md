@@ -1,31 +1,41 @@
 # Project HANAP — Manual Test Cases (Lab 1.1)
 
+Source: Project HANAP - System Testing Plan (team execution logs, synced for Final Lab 1.1).
+
 ## Traceability Matrix
 | Req. ID | Requirement (short) | Priority | Test Cases |
 | :--- | :--- | :---: | :--- |
-| FR-01 | User registration & institutional domain check | Must | TC-01, TC-13 |
-| FR-02 | Lost/Found report creation & validation | Must | TC-02, TC-03, TC-04 |
-| FR-03 | Claim submission, quota & handover custody | Must | TC-05, TC-06, TC-07 |
-| FR-04 | HANAP AI Assistant & P2P messaging | Must | TC-08, TC-09, TC-10 |
-| NFR-01 | Cross-account access & role route guards (403/401) | Must | TC-11, TC-12, TC-13 |
-| NFR-02 | Responsive layout & keyboard/focus accessibility | Must | TC-14, TC-15, TC-16 |
+| FR-01 | Landing, auth, registration & password recovery | Must | TC-001 to TC-017 |
+| FR-02 | Dashboard, navigation & theme persistence | Must | TC-018 to TC-021 |
+| FR-03 | Catalog browsing, filtering & search | Must | TC-022 to TC-025 |
+| FR-04 | Report upload, AI assistant & handover/custody | Must | TC-31, TC-33, TC-63, TC-66, TC-86 |
+| NFR-01 | Responsive layout (375px+) & UI accessibility | Must | TC-003, TC-021, TC-066 |
 
 ## Test Cases
-| ID | Title | Category | Precondition | Steps | Expected Result | Req. | AI | Actual Result | Evidence |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| TC-01 | Non-CSPC email rejected for staff/admin | Negative | Admin in `#addUserModal` | 1. Try `test@gmail.com` as Staff 2. Submit | Rejected; institutional domain required | FR-01 | - | Pending run | `docs/evidence/TC-01-domain-guard.png` |
-| TC-02 | Item title below min length | Negative | Signed in as `student1` | 1. Open `/items/new` 2. Enter `Ab` 3. Submit | Rejected with validation error; no DB insert | FR-02 | - | Pending run | `docs/evidence/TC-02-title-min.png` |
-| TC-03 | Item title boundary (4, 5, 255, 256 chars) | Boundary | Signed in as `student1` | 1. Test 4 & 256 chars 2. Test 5 & 255 chars | 4 & 256 rejected; 5 & 255 accepted | FR-02 | - | Pending run | `docs/evidence/TC-03-title-boundary.png` |
-| TC-04 | Apostrophe & leading/trailing spaces | Boundary | Signed in as `student1` | 1. Enter `  O'Brien ID  ` 2. Save | Trimmed/handled cleanly; no SQL error | FR-02 | - | Pending run | `docs/evidence/TC-04-name-chars.png` |
-| TC-05 | Claim quota enforcement (3-pending cap) | Negative | Disposable user at 3 pending claims | 1. Submit 4th claim | Quota block shown; no extra pending claim | FR-03 | - | Pending run | `docs/evidence/TC-05-quota-cap.png` |
-| TC-06 | Custody acceptance & audit trail | Functional | `security_desk` item `Awaiting Receipt` | 1. Click Accept Item | Status `In Custody` + officer & audit entry | FR-03 | - | Pending run | `docs/evidence/TC-06-custody.png` |
-| TC-07 | Handover rejection keeps item in custody | Functional | Pending claim in `/admin/handover` | 1. Reject claim -> Cancel 2. Confirm Reject | Removed from queue; item stays in custody | FR-03 | - | Pending run | `docs/evidence/TC-07-handover-reject.png` |
-| TC-08 | AI Assistant unauthenticated/CSRF block | Security | Logged out or invalid CSRF token | 1. POST to AI chat endpoint | Rejected (`401`/`403`); no AI response | FR-04 | AI-1 | Pending run | `docs/evidence/TC-08-ai-auth.png` |
-| TC-09 | AI Assistant fallback on empty/bad prompt | Negative | Signed in as `student1` | 1. Send whitespace prompt | Clean validation message; no 500 error | FR-04 | AI-2 | Pending run | `docs/evidence/TC-09-ai-empty.png` |
-| TC-10 | P2P chat contact masking | Security | Active claim thread | 1. Inspect message preview | Sensitive contact info masked | FR-04 | - | Pending run | `docs/evidence/TC-10-msg-mask.png` |
-| TC-11 | Cross-account private record access | Security | `student1` owns item; `student2` logged in | 1. Open `/items/<id>` or claim of `student1` | Blocked (`403`/denied); no PII leaked | NFR-01 | - | Pending run | `docs/evidence/TC-11-idor-check.png` |
-| TC-12 | Admin blocked from user routes | Security | Logged in as Admin | 1. Visit `/dashboard`, `/claims`, `/my-reports` | `403` User Dashboard Access Only card | NFR-01 | - | Pending run | `docs/evidence/TC-12-admin-403.png` |
-| TC-13 | Expired session on admin batch action & delete guard | Security | Tab A `/admin/reports`, Tab B logged out | 1. Click Approve Batch -> Yes, Proceed | `401` overlay with `/login?auth_required=admin` | FR-01, NFR-01 | - | Pending run | `docs/evidence/TC-13-admin-401.png` |
-| TC-14 | Keyboard-only login & modal escape | Accessibility | On `/login` | 1. Tab through inputs/buttons, press Enter | Focus visible; submits without mouse | NFR-02 | - | Pass (guest view check) - 2026-12-27, no errors | `docs/evidence/TC-14-keyboard.png` |
-| TC-15 | Mobile 375px no horizontal overflow | Accessibility | DevTools `375px` on Catalog/Admin Users | 1. Check `scrollWidth <= innerWidth` | No clipping; `×` and CTAs reachable | NFR-02 | - | Pass (guest view check) - 2026-12-27, no errors | `docs/evidence/TC-15-mobile-375.png` |
-| TC-16 | Dark mode contrast on modals/overlays | Accessibility | `html.dark` active | 1. Open `hanapMessageOverlay` & AI widget | Text/badges readable; zero console errors | NFR-02 | - | Pending run | `docs/evidence/TC-16-dark-mode.png` |
+| ID | Module | Function | Type | Req. | Expected Result | Actual Result | Status | Evidence |
+| :--- | :--- | :--- | :--- | :---: | :--- | :--- | :---: | :--- |
+| TC-001 | Landing Page | Page access | Functional | FR-01 | Loads HANAP intro, primary actions, and nav bar | Loaded cleanly with intro, actions, and nav bar | PASS | `docs/evidence/TC-001-landing.png` |
+| TC-002 | Landing Page | Primary navigation | Navigation | FR-01 | Sign In / Register navigate without errors | Navigated cleanly to Login and Registration | PASS | `docs/evidence/TC-002-nav.png` |
+| TC-003 | Landing Page | Responsive layout | Usability | NFR-01 | Adapts cleanly across desktop, tablet, mobile | Adapted cleanly incl. 375px viewport | PASS | `docs/evidence/TC-003-375px.png` |
+| TC-004 | Login | Successful login | Functional | FR-01 | Redirects to role-appropriate Dashboard | Valid student/staff signed in and redirected | PASS | `docs/evidence/TC-004-login.png` |
+| TC-005 | Login | Invalid login | Negative | FR-01 | Access denied with clear error message | Denied access; displayed invalid credentials error | PASS | `docs/evidence/TC-005-invalid-login.png` |
+| TC-006 | Login | Required fields | Validation | FR-01 | Blocks empty submit with inline validation | Empty submit blocked with inline prompts | PASS | `docs/evidence/TC-006-required.png` |
+| TC-007 | Login | Google sign-in | Functional | FR-01 | OAuth redirects; cancel returns to Login | OAuth completed; cancel returned cleanly | PASS | `docs/evidence/TC-007-oauth.png` |
+| TC-008 | Login | Password recovery link | Navigation | FR-01 | Navigates to password recovery page | Navigated cleanly to recovery page | PASS | `docs/evidence/TC-008-recovery.png` |
+| TC-009 | Registration | Student registration | Functional | FR-01 | `@my.cspc.edu.ph` creates account and redirects | Succeeded and redirected properly | PASS | `docs/evidence/TC-009-reg-student.png` |
+| TC-010 | Registration | Staff registration | Functional | FR-01 | `@cspc.edu.ph` creates staff account | Succeeded with staff privileges | PASS | `docs/evidence/TC-010-reg-staff.png` |
+| TC-011 | Registration | Disallowed email domain | Validation | FR-01 | Blocks non-institutional email | `@gmail.com` blocked with domain validation | PASS | `docs/evidence/TC-011-domain-block.png` |
+| TC-012 | Registration | Password confirmation | Validation | FR-01 | Blocks mismatched passwords | Mismatched passwords blocked with error | PASS | `docs/evidence/TC-012-pw-mismatch.png` |
+| TC-013 | Forgot Password | Request reset code | Functional | FR-01 | Sends reset code with confirmation | Code sent to institutional email w/ confirmation | PASS | `docs/evidence/TC-013-reset-code.png` |
+| TC-014 | Forgot Password | Resend code | Functional | FR-01 | Enforces cooldown timer before resend | Cooldown timer enforced before new code | PASS | `docs/evidence/TC-014-resend.png` |
+| TC-015 | Forgot Password | Verify code | Functional | FR-01 | Accepts valid code and proceeds | Valid code accepted; proceeded to reset step | PASS | `docs/evidence/TC-015-verify.png` |
+| TC-016 | Forgot Password | Invalid/expired code | Negative | FR-01 | Rejects invalid/expired/reused code | Rejected with clear error message | PASS | `docs/evidence/TC-016-bad-code.png` |
+| TC-017 | Forgot Password | Reset password | Functional | FR-01 | Updates password; allows login with new | Updated and signed in with new password | PASS | `docs/evidence/TC-017-reset-done.png` |
+| TC-018 | Dashboard | Page access | Functional | FR-02 | Loads summary cards, feeds, quick actions | Loaded accurately for student/staff | PASS | `docs/evidence/TC-018-dashboard.png` |
+| TC-019 | Dashboard | Catalog link | Navigation | FR-02 | Navigates to `/catalog` with listings | Navigated to `/catalog` with listings loaded | PASS | `docs/evidence/TC-019-catalog-link.png` |
+| TC-020 | Dashboard | Report actions | Navigation | FR-02 | Opens Lost/Found reporting forms | Navigated to corresponding reporting forms | PASS | `docs/evidence/TC-020-report-nav.png` |
+| TC-021 | Dashboard | Theme toggle | Usability | FR-02, NFR-01 | Switches light/night mode and persists | Switched and persisted across reloads (F8.1-01) | PASS | `docs/evidence/TC-021-theme.png` |
+| TC-022 | Browse Catalog | View listings | Functional | FR-03 | Renders active lost/found listings | Rendered active listings with key details | PASS | `docs/evidence/TC-022-listings.png` |
+| TC-023 | Browse Catalog | Filter by type | Functional | FR-03 | Shows only matching Lost or Found items | Displayed only matching Lost or Found items | PASS | `docs/evidence/TC-023-filter-type.png` |
+| TC-024 | Browse Catalog | Filter by category | Functional | FR-03 | Shows only items in selected category | Updated listings to selected category only | PASS | `docs/evidence/TC-024-filter-cat.png` |
+| TC-025 | Browse Catalog | Search | Functional | FR-03 | Returns items matching search query | Returned matching items accurately | PASS | `docs/evidence/TC-025-search.png` |

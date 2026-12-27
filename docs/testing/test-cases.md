@@ -39,3 +39,22 @@ Source: Project HANAP - System Testing Plan (team execution logs, synced for Fin
 | TC-023 | Browse Catalog | Filter by type | Functional | FR-03 | Shows only matching Lost or Found items | Displayed only matching Lost or Found items | PASS | `docs/evidence/TC-023-filter-type.png` |
 | TC-024 | Browse Catalog | Filter by category | Functional | FR-03 | Shows only items in selected category | Updated listings to selected category only | PASS | `docs/evidence/TC-024-filter-cat.png` |
 | TC-025 | Browse Catalog | Search | Functional | FR-03 | Returns items matching search query | Returned matching items accurately | PASS | `docs/evidence/TC-025-search.png` |
+
+## Part B — Additional Coverage (Boundary, Security, Accessibility, AI)
+
+| ID | Category | Req. | AI | Precondition | Exact Data & Steps | Expected Result | Status | Evidence |
+| :--- | :--- | :---: | :---: | :--- | :--- | :--- | :---: | :--- |
+| TC-B01 | Boundary | FR-01 | - | `student1` (Student) | Submit item title with `""`, `"A"`, 4, 5, 255, 256 chars, `"  O'Brien  "`, and `"José Ñoño"` | Rejects invalid lengths; keeps/handles `O'Brien` & `ñ` without breaking | Pending | `docs/evidence/TC-B01-boundary.png` |
+| TC-B02 | Negative | FR-02 | - | `student1` (Student) on report form | Submit blank required fields and invalid date; inspect kept inputs | Blocks submit (`422`/validation error) and preserves typed fields | Pending | `docs/evidence/TC-B02-negative.png` |
+| TC-B03 | Security | NFR-02 | - | `student2` (Student); `student1` owns record #1 | Access `/items/1` or claim owned by `student1` | Blocked (`403`/`404`); no PII or other user's record exposed | Pending | `docs/evidence/TC-B03-idor.png` |
+| TC-B04 | Accessibility | NFR-01 | - | Guest on `/login` | Navigate email, password, and submit with `Tab` + `Enter` only | Visible focus indicator on every control; submits without mouse | Pending | `docs/evidence/TC-B04-keyboard.png` |
+| TC-B05 | Security | FR-04 | AI-1 | Logged out / missing CSRF token | POST empty or whitespace prompt to AI assistant endpoint | Rejected (`401`/`403`/validation); no `500` crash | Pending | `docs/evidence/TC-B05-ai-auth.png` |
+| TC-B06 | Boundary | FR-04 | AI-2 | `student1` (Student) on AI chat | Send `""`, 1-char text, `"O'Brien"`, and 5,000-char prompt | Enforces length guard cleanly without hanging or leaking stack trace | Pending | `docs/evidence/TC-B06-ai-length.png` |
+| TC-B07 | Negative | FR-03 | AI-3 | `student1` (Student) on `/catalog` | Trigger AI-assisted search filter with malformed query/timeout | Falls back to standard catalog results or empty state cleanly | Pending | `docs/evidence/TC-B07-ai-fallback.png` |
+
+### AI Log Reference (Part B.3)
+| AI ID | Feature / Component | Prompt / Logic Summary | Verification Note |
+| :--- | :--- | :--- | :--- |
+| AI-1 | AI endpoint auth & CSRF guard | Drafted middleware checks for authenticated session/token | Verified against `TC-B05`  |
+| AI-2 | AI prompt length validation | Drafted input length check before model/API call | Verified against `TC-B06` |
+| AI-3 | Catalog search fallback | Drafted query/filter helper for catalog listings | Verified against `TC-B07` |

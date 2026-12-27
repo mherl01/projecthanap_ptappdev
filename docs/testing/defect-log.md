@@ -1,26 +1,23 @@
-# Project HANAP — Defect Log (Lab 1.1)
+# Defect Log — Project HANAP (Lab 1.1)
 
-## Summary Table
+## Summary (Newest First)
 | ID | Title | Severity | Priority | Status | Assigned |
-| :--- | :--- | :---: | :---: | :--- | :--- |
-| None | No defects reproduced during guest view check (full TC-01..TC-16 run pending) | - | - | Deferred | Jake Roi Eloreta |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| DEF-001 | Pending verification from C.2 execution | Minor | P3 | Open | Merly Tayoyo Ramas |
 
----
-
-ID: DEF-001
-Title: Guest view check only — no defect reproduced yet
-Found by: Merly R. Simbulan, 2026-12-27 | Test case: TC-14, TC-15 (guest view check)
-Build: main (1d6a86d), local dev
-Environment: Chrome, Windows
-STEPS TO REPRODUCE
-1. Open Project HANAP as guest and inspect layout and login flow.
-2. Check browser console and UI for visible errors.
-ACTUAL: No defect reproduced during guest view check; full TC-01 to TC-16 evidence pending.
-EXPECTED: Pass/fail results recorded per test case with matching screenshots in docs/evidence/.
-Severity: Low
-Priority: P4
-Traces to: NFR-02, TC-14, TC-15
-Evidence: docs/evidence/.gitkeep
-Assigned: Jake Roi Eloreta
-Status: Deferred
-Retest: pending
+## Reports
+### DEF-001
+* **Title:** Pending verification from C.2 execution
+* **Found by:** Merly Tayoyo Ramas, 2026-12-27 — Test case: TC-01..TC-15
+* **Build:** main (`docs/lab1-evidence` sync)
+* **Environment:** Chrome, Windows 11
+* **Steps to reproduce:** 1. Open target flow in browser. 2. Capture Network tab status code.
+* **Actual:** Awaiting verified failure proof
+* **Expected:** Matches requirement in `docs/testing/test-cases.md`
+* **Severity:** Minor
+* **Priority:** P3
+* **Traces to:** FR-01
+* **Evidence:** docs/evidence/TC-13-mobile-theme.png
+* **Assigned:** Merly R. Simbulan
+* **Status:** Open
+* **Retest:** Pending
